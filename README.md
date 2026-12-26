@@ -56,6 +56,9 @@ uv run pre-commit run --all-files
 ```text
 .
 ├── .env.example
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── .gitignore
 ├── .pre-commit-config.yaml
 ├── pyproject.toml
