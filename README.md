@@ -17,6 +17,9 @@ cp .env.example .env
 
 # Install dependencies (using uv)
 uv sync --dev
+
+# Enable git pre-commit hooks (blocks direct commits to main + runs Ruff)
+uv run pre-commit install
 ```
 
 Alternatively, with standard `venv` and `pip`:
@@ -25,6 +28,7 @@ Alternatively, with standard `venv` and `pip`:
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
+pre-commit install
 ```
 
 ## Usage
@@ -42,6 +46,9 @@ uv run ruff format --check .
 
 # Run tests
 uv run pytest
+
+# Run all pre-commit hooks across the repo
+uv run pre-commit run --all-files
 ```
 
 ## Project Structure
@@ -50,6 +57,7 @@ uv run pytest
 .
 ├── .env.example
 ├── .gitignore
+├── .pre-commit-config.yaml
 ├── pyproject.toml
 ├── README.md
 ├── src/
