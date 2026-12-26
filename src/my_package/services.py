@@ -55,7 +55,8 @@ def ping_minio(settings: Settings | None = None) -> str:
         s3.create_bucket(Bucket=bucket)
     s3.put_object(Bucket=bucket, Key="ping.txt", Body=b"pong")
     obj = s3.get_object(Bucket=bucket, Key="ping.txt")
-    return obj["Body"].read().decode("utf-8")
+    body_bytes: bytes = obj["Body"].read()
+    return body_bytes.decode("utf-8")
 
 
 def ping_worker(settings: Settings | None = None) -> str:
