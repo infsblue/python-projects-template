@@ -8,7 +8,14 @@ version = "0.1.0"
 description = "Standard Python project template"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "boto3>=1.35",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "psycopg[binary]>=3.2",
+    "redis>=5.0",
+    "uvicorn>=0.32",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -36,5 +43,9 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"
+testpaths = ["tests/unit"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: fast isolated unit tests run in the host Python environment",
+    "integration: multi-service integration tests run inside Docker containers",
+]

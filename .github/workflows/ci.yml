@@ -5,7 +5,8 @@ on:
     branches: [main]
 
 jobs:
-  check:
+  unit:
+    name: Unit Tests & Lint (Host)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -14,4 +15,21 @@ jobs:
       - run: uv sync --dev
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run pytest
+      - run: uv run pytest tests/unit
+
+  integration:
+    name: Integration Tests (Containers)
+    runs-on: ubuntu-latest
+    needs: unit
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start multi-service stack
+        run: docker compose up -d --build --wait
+      - name: Run container integration tests
+        run: docker compose exec -T api pytest tests/integration
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Tear down stack
+        if: always()
+        run: docker compose down -v
