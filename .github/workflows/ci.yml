@@ -4,6 +4,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   unit:
     name: Unit Tests & Lint (Host)
@@ -15,7 +19,8 @@ jobs:
       - run: uv sync --dev
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run pytest tests/unit
+      - run: uv run mypy
+      - run: uv run pytest tests/unit --cov=my_package --cov-report=term-missing
 
   integration:
     name: Integration Tests (Containers)

@@ -7,6 +7,7 @@ name = "my-package"
 version = "0.1.0"
 description = "Standard Python project template"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "boto3>=1.35",
@@ -19,15 +20,19 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "mypy>=1.13",
     "pre-commit>=4.0",
     "pytest>=8.0",
+    "pytest-cov>=6.0",
     "ruff>=0.8",
 ]
 
 [dependency-groups]
 dev = [
+    "mypy>=1.13",
     "pre-commit>=4.0",
     "pytest>=8.0",
+    "pytest-cov>=6.0",
     "ruff>=0.8",
 ]
 
@@ -42,6 +47,15 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]
 addopts = "-q --strict-markers"
@@ -49,3 +63,11 @@ markers = [
     "unit: fast isolated unit tests run in the host Python environment",
     "integration: multi-service integration tests run inside Docker containers",
 ]
+
+[tool.coverage.run]
+source = ["my_package"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
