@@ -1,6 +1,6 @@
 # Project Name
 
-Standard Python 3.12+ repository template with `uv`, strict typing, host vs. container test separation, multi-service Docker Compose stack, and automated GitHub Actions CI.
+Standard Python 3.15+ repository template with `uv`, strict typing, host vs. container test separation, multi-service Docker Compose stack, and automated GitHub Actions CI.
 
 ## Using This Template
 
@@ -12,7 +12,7 @@ Standard Python 3.12+ repository template with `uv`, strict typing, host vs. con
 
 ### Prerequisites
 
-- Python 3.12+
+- Python 3.15+
 - [uv](https://docs.astral.sh/uv/) (recommended) or `pip`
 - Docker & Docker Compose (for multi-service integration tests)
 - `make` (optional, for shortcut commands)
@@ -59,11 +59,11 @@ uv run pre-commit install
 - **Host vs. Container Test Split**:
   - `tests/unit/` (`@pytest.mark.unit`): Default `pytest` target; runs in milliseconds on the host with zero Docker dependencies and reports coverage via `pytest-cov`.
   - `tests/integration/` (`@pytest.mark.integration`): Runs inside the `api` container (`docker compose exec -T api pytest tests/integration`) with round-trip `ping_*` checks across all 5 services.
-- **Linting & Strict Typing**: Ruff (`E`, `F`, `I`, `UP`, `B`, `SIM`) + Mypy (`strict = true`) + PEP 561 `src/my_package/py.typed` marker.
+- **Linting & Strict Typing**: Ruff (`E`, `F`, `I`, `UP`, `B`, `SIM`, target `py315`) + Mypy (`strict = true`, `python_version = "3.15"`) + PEP 561 `src/my_package/py.typed` marker.
 - **Git Pre-commit Hooks (`.pre-commit-config.yaml`)**: Blocks accidental local commits directly to `main` (`no-commit-to-branch`), checks YAML/TOML/whitespace, and runs Ruff check + format on staged files.
 - **GitHub Actions CI (`.github/workflows/ci.yml`)**:
   - Runs on Pull Requests targeting `main` with `concurrency` auto-cancellation for superseded pushes.
-  - **Job 1 — Unit Tests & Lint (Host)**: Ruff, Mypy strict, and `pytest tests/unit` with coverage.
+  - **Job 1 — Unit Tests & Lint (Host)**: Ruff, Mypy strict, and `pytest tests/unit` with coverage on Python 3.15.
   - **Job 2 — Integration Tests (Containers)**: Runs only after Job 1 passes; boots the 5-service Compose stack with `--wait`, runs `pytest tests/integration`, dumps logs on failure, and tears down cleanly.
 - **Automated Maintenance & Conventions**:
   - `.github/dependabot.yml`: Weekly grouped update PRs for Python packages (`pyproject.toml`), GitHub Actions, and `Dockerfile`.

@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Standard Python project template"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = [
     "boto3>=1.35",
     "fastapi>=0.115",
@@ -20,27 +20,27 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "mypy>=1.13",
+    "mypy>=2.0",
     "pre-commit>=4.0",
     "pytest>=8.0",
     "pytest-cov>=6.0",
-    "ruff>=0.8",
+    "ruff>=0.15",
 ]
 
 [dependency-groups]
 dev = [
-    "mypy>=1.13",
+    "mypy>=2.0",
     "pre-commit>=4.0",
     "pytest>=8.0",
     "pytest-cov>=6.0",
-    "ruff>=0.8",
+    "ruff>=0.15",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/my_package"]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py315"
 line-length = 100
 src = ["src", "tests"]
 
@@ -48,7 +48,7 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.15"
 strict = true
 files = ["src", "tests"]
 
